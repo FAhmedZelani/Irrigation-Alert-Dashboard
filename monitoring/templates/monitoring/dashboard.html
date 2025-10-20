@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Irrigation Alert System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{% static 'monitoring/css/style.css' %}">
+
+</head>
+
+<body>
+    <h2 style="text-align: center;">🌱 Irrigation Alert System Dashboard</h2>
+
+    <div id="alerts">
+        <div id="soil-alert" class="alert-box ok">Soil Moisture: --</div>
+        <div id="water-alert" class="alert-box ok">Water Level: --</div>
+    </div>
+
+    <canvas id="soilMoistureChart" width="400" height="200"></canvas>
+    <canvas id="waterLevelChart" width="400" height="200"></canvas>
+
+    <!-- Pass data safely to JS -->
+    {{ timestamps|json_script:"timestamps-data" }}
+    {{ soil_moisture|json_script:"soil-data" }}
+    {{ water_level|json_script:"water-data" }}
+
+    <script src="{% static 'monitoring/js/app.js' %}"></script>
+
+</body>
+
+</html>

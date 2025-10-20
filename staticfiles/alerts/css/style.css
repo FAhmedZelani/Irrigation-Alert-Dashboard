@@ -1,0 +1,117 @@
+/* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f2f5f7;
+    color: #333;
+    padding: 20px;
+}
+
+/* Dashboard heading */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Cards container */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* Individual card */
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    min-width: 180px;
+    max-width: 250px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Card labels */
+.card .label {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* Card values */
+.card .value {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* Card state text */
+.card #soil-state,
+.card #water-state {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* State colors */
+.card.ok {
+    border-top: 5px solid green;
+}
+
+.card.warning {
+    border-top: 5px solid orange;
+}
+
+.card.critical {
+    border-top: 5px solid red;
+}
+
+/* ML advisory card */
+#ml-card {
+    max-width: 400px;
+}
+
+/* Chart cards */
+.chart-box {
+    width: 45%;
+    min-width: 300px;
+    margin: 10px;
+    display: inline-block;
+}
+
+/* Clearfix for charts row */
+.clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    .chart-box {
+        width: 90%;
+    }
+}
+
+/* Smooth transitions for charts borders */
+canvas {
+    border-radius: 12px;
+    transition: border-color 0.3s;
+}

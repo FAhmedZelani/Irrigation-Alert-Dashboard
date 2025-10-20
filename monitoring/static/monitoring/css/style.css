@@ -1,0 +1,11 @@
+
+        body { font-family: Arial, sans-serif; }
+        .alert-box {
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .ok { background-color: #d4edda; color: #155724; }
+        .warn { background-color: #fff3cd; color: #856404; }
+        .crit { background-color: #f8d7da; color: #721c24; }

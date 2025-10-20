@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Irrigation Alert System (Realtime)</title>
+    <link rel="stylesheet" href="{% static 'alerts/css/style.css' %}">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <h2>Irrigation Alert System Dashboard (Realtime)</h2>
+
+    <!-- Latest values -->
+    <div class="cards">
+        <div id="soil-card" class="card ok">
+            <div class="label">Soil Moisture</div>
+            <div id="soil-latest" class="value">--</div>
+            <div id="soil-state">OK</div>
+        </div>
+        <div id="water-card" class="card ok">
+            <div class="label">Water Level</div>
+            <div id="water-latest" class="value">--</div>
+            <div id="water-state">OK</div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="card">
+        <canvas id="soilChart" height="200"></canvas>
+    </div>
+    <div class="card">
+        <canvas id="waterChart" height="200"></canvas>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{% static 'alerts/js/app.js' %}"></script>
+</body>
+</html>
